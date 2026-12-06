@@ -9,6 +9,14 @@ local declarations = {
 	},
 }
 
+export type CameraType = "Fixed" | "Attach" | "Watch" | "Track" | "Follow" | "Custom" | "Scriptable" | "Orbital"
+
+export type CameraMode = "Classic" | "LockFirstPerson"
+
+export type CameraPanMode = "Classic" | "EdgeBump"
+
+export type EnumType = "CameraType" | "CameraMode" | "CameraPanMode"
+
 local helpers = {
 	tables = {
 		deepClone = function(original: any, seen: { [any]: any }?): any
@@ -125,6 +133,18 @@ declarations.forward.tables.deepFreeze = helpers.tables.deepFreeze
 declarations.forward.tables.merge = helpers.tables.merge
 
 -- sentinel
+local function resolveCameraEnum(enumType: EnumType, target: string): EnumItem?
+	if enumType == "CameraType" then
+		return Enum.CameraType[target]
+	elseif enumType == "CameraMode" then
+		return Enum.CameraMode[target]
+	elseif enumType == "CameraPanMode" then
+		return Enum.CameraPanMode[target]
+	end
+
+	return nil
+end
+
 local Sentinel = {
 	Log = {
 		report = function(message: string)
@@ -388,6 +408,54 @@ local Sentinel = {
 			end
 
 			return string.format("%d:%02d", minutes, remainingSeconds)
+		end,
+	},
+
+	Lens = {
+		get = function()
+			return workspace.CurrentCamera
+		end,
+
+		enums = {
+			CameraType = function(target: CameraType): EnumItem?
+				return resolveCameraEnum("CameraType", target)
+			end,
+
+			CameraMode = function(target: CameraMode): EnumItem?
+				return resolveCameraEnum("CameraMode", target)
+			end,
+
+			CameraPanMode = function(target: CameraPanMode): EnumItem?
+				return resolveCameraEnum("CameraPanMode", target)
+			end,
+		},
+
+		place = function(cframe: CFrame)
+			local camera = workspace.CurrentCamera
+
+			if not camera then
+				return
+			end
+
+			camera.CameraType = Enum.CameraType.Scriptable
+			camera.CFrame = cframe
+		end,
+
+		reset = function()
+			local camera = workspace.CurrentCamera
+
+			if not camera then
+				return
+			end
+
+			local character = game.Players.LocalPlayer.Character
+			local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+
+			camera.CameraType = Enum.CameraType.Custom
+
+			if humanoid then
+				camera.CameraSubject = humanoid
+			end
 		end,
 	},
 }

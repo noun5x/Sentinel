@@ -20,6 +20,8 @@ Threads — Task spawning, delaying, deferring, and cancellation.
 
 Utilities — Number formatting with abbreviations and commas.
 
+Lens — Get the current camera, place it at a CFrame, or resolve camera enum items with `Lens.enum.CameraMode("Classic")`, `Lens.enum.CameraType("Custom")`, and `Lens.enum.CameraPanMode("EdgeBump")`. Each enum function suggests only its valid values. Placing switches the camera to `Scriptable` so Roblox's default camera controller does not override the position.
+
 ## Installation
 
 Get Sentinel from the Roblox Creator Store and insert it into your game (or download it in this repository).
