@@ -1,0 +1,12 @@
+{
+  "name": "Sentinel",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Sentinel": {
+        "$path": "src/Sentinel.luau"
+      }
+    }
+  }
+}
